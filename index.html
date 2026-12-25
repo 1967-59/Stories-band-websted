@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="da" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stories – Musik med nærvær, poesi og leg</title>
+    <meta name="description" content="Stories er et dansk band med Anne Bock, Kim Johannesen, Henrik Hytteballe og Rolf Højmark. Musik der emmer af nærvær, legende musikalitet og poesi.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========== THEME VARIABLES ========== */
+        :root, [data-theme="dark"] {
+            --bg-body: #0f0e17;
+            --bg-card: #1a1925;
+            --bg-nav: rgba(15, 14, 23, 0.95);
+            --bg-hero: linear-gradient(135deg, #1a1520 0%, #2a1f35 40%, #1e2a45 100%);
+            --bg-visual: linear-gradient(145deg, #2a1f35, #1e2a45, #3a2a20);
+            --bg-menu: #16141f;
+            
+            --text-primary: #f5f0e8;
+            --text-muted: #b8b0a0;
+            --text-logo: #f5f0e8;
+            
+            --accent-orange: #e87a3d;
+            --accent-gold: #f0b35a;
+            --accent-deep: #2c3e6b;
+            
+            --border-subtle: rgba(240, 179, 90, 0.15);
+            --border-card: rgba(240, 179, 90, 0.1);
+            --shadow-menu: -10px 0 30px rgba(0,0,0,0.4);
+            
+            --btn-primary-text: #1a1520;
+            --hero-glow-1: rgba(232, 122, 61, 0.18);
+            --hero-glow-2: rgba(74, 111, 165, 0.2);
+        }
+
+        [data-theme="light"] {
+            --bg-body: #f7f3eb;
+            --bg-card: #ffffff;
+            --bg-nav: rgba(247, 243, 235, 0.95);
+            --bg-hero: linear-gradient(135deg, #f0e9dc 0%, #e8d9c4 40%, #d4e0f0 100%);
+            --bg-visual: linear-gradient(145deg, #e8d9c4, #d4e0f0, #f0d5c0);
+            --bg-menu: #f0e9dc;
+            
+            --text-primary: #1a1520;
+            --text-muted: #5a5348;
+            --text-logo: #1a1520;
+            
+            --accent-orange: #d46a2c;
+            --accent-gold: #c48a2e;
+            --accent-deep: #3a5a8c;
+            
+            --border-subtle: rgba(196, 138, 46, 0.25);
+            --border-card: rgba(196, 138, 46, 0.18);
+            --shadow-menu: -10px 0 30px rgba(0,0,0,0.12);
+            
+            --btn-primary-text: #ffffff;
+            --hero-glow-1: rgba(212, 106, 44, 0.12);
+            --hero-glow-2: rgba(58, 90, 140, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        a:hover {
+            color: var(--accent-orange);
+        }
+
+        /* ========== NAVIGATION ========== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            padding: 0.7rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 52px;
+            width: auto;
+            display: block;
+            border-radius: 8px;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Theme toggle */
+        .theme-toggle {
+            background: transparent;
+            border: 1.5px solid var(--border-subtle);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            color: var(--accent-gold);
+        }
+        .theme-toggle:hover {
+            background: rgba(240, 179, 90, 0.12);
+            border-color: var(--accent-gold);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            background: var(--bg-hero);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 7rem 5% 5rem;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.5s ease;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 60%;
+            height: 80%;
+            background: radial-gradient(ellipse, var(--hero-glow-1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -15%;
+            width: 50%;
+            height: 70%;
+            background: radial-gradient(ellipse, var(--hero-glow-2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.2rem, 11vw, 7.5rem);
+            letter-spacing: 6px;
+            margin-bottom: 0.4rem;
+            background: linear-gradient(90deg, var(--text-primary), var(--accent-gold), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero .tagline {
+            font-size: 1.25rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 1.3rem auto 2.3rem;
+            font-style: italic;
+            position: relative;
+            z-index: 2;
+            line-height: 1.5;
+            transition: color 0.4s ease;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.95rem 1.9rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.4px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-gold));
+            color: var(--btn-primary-text);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(232, 122, 61, 0.35);
+        }
+
+        .btn-outline {
+            border: 1.5px solid var(--accent-gold);
+            color: var(--accent-gold);
+        }
+        .btn-outline:hover {
+            background: rgba(240, 179, 90, 0.12);
+        }
+
+        /* ========== SECTIONS ========== */
+        section {
+            padding: 5.5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.6rem;
+            margin-bottom: 0.8rem;
+            text-align: center;
+            transition: color 0.4s ease;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 3rem;
+            font-size: 1.05rem;
+            transition: color 0.4s ease;
+        }
+
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.3rem;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            transition: color 0.4s ease;
+        }
+
+        .about-visual {
+            height: 380px;
+            background: var(--bg-visual);
+            border-radius: 18px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.5s ease;
+        }
+
+        /* Members */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.6rem;
+        }
+
+        .member-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border-card);
+            transition: transform 0.3s, border-color 0.3s, background 0.4s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-orange);
+        }
+
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-deep), var(--accent-orange));
+            margin: 0 auto 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        .member-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .member-role {
+            color: var(--accent-gold);
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-bottom: 0.9rem;
+        }
+
+        .member-desc {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            transition: color 0.4s ease;
+        }
+
+        /* Music */
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .track-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.3rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            border: 1px solid var(--border-card);
+            transition: border-color 0.3s, background 0.4s ease;
+        }
+
+        .track-card:hover {
+            border-color: var(--accent-orange);
+        }
+
+        .track-icon {
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-gold));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            color: white;
+        }
+
+        .platforms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            justify-content: center;
+            margin-top: 1.8rem;
+        }
+
+        .platform-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.92rem;
+            transition: all 0.3s ease;
+        }
+        .platform-btn:hover {
+            background: rgba(240, 179, 90, 0.12);
+            border-color: var(--accent-gold);
+        }
+
+        /* Art */
+        .art-section {
+            background: linear-gradient(180deg, transparent, rgba(42, 31, 53, 0.25), transparent);
+            border-radius: 22px;
+            padding: 3.5rem 2.5rem;
+            text-align: center;
+            transition: background 0.4s ease;
+        }
+
+        [data-theme="light"] .art-section {
+            background: linear-gradient(180deg, transparent, rgba(232, 217, 196, 0.5), transparent);
+        }
+
+        /* Contact */
+        .contact-box {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid var(--border-subtle);
+            max-width: 680px;
+            margin: 0 auto;
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .contact-box h3 {
+            font-size: 1.7rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-email {
+            font-size: 1.3rem;
+            color: var(--accent-gold);
+            margin: 1.3rem 0;
+            display: block;
+            word-break: break-all;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2.8rem 5%;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: border-color 0.4s ease, color 0.4s ease;
+        }
+
+        footer .socials {
+            margin-bottom: 1.3rem;
+            display: flex;
+            gap: 1.4rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ========== MOBILE STYLES ========== */
+        @media (max-width: 900px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .about-visual {
+                height: 300px;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--bg-menu);
+                flex-direction: column;
+                padding: 6rem 2rem 2rem;
+                gap: 1.8rem;
+                transition: right 0.35s ease, background 0.4s ease;
+                border-left: 1px solid var(--border-subtle);
+                box-shadow: var(--shadow-menu);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.1rem;
+                color: var(--text-primary);
+            }
+
+            .logo-img {
+                height: 44px;
+            }
+
+            .hero {
+                padding: 6.5rem 6% 4rem;
+                min-height: 92vh;
+            }
+
+            .hero h1 {
+                letter-spacing: 3px;
+                font-size: clamp(2.8rem, 13vw, 4.5rem);
+            }
+
+            .hero .tagline {
+                font-size: 1.08rem;
+                margin: 1.1rem auto 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 1rem 1.5rem;
+            }
+
+            section {
+                padding: 4rem 6%;
+            }
+
+            .section-title {
+                font-size: 2.1rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+                margin-bottom: 2.3rem;
+            }
+
+            .members-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1.2rem;
+            }
+
+            .member-card {
+                padding: 1.4rem 1rem;
+            }
+
+            .member-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 1.6rem;
+            }
+
+            .member-card h3 {
+                font-size: 1.15rem;
+            }
+
+            .music-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .art-section {
+                padding: 2.8rem 1.5rem;
+            }
+
+            .contact-box {
+                padding: 2.3rem 1.5rem;
+            }
+
+            .contact-email {
+                font-size: 1.15rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-img {
+                height: 40px;
+            }
+
+            .hero h1 {
+                font-size: 2.7rem;
+                letter-spacing: 2px;
+            }
+
+            .hero .tagline {
+                font-size: 1rem;
+            }
+
+            .members-grid {
+                grid-template-columns: 1fr;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+
+            .member-card {
+                padding: 1.6rem 1.3rem;
+            }
+
+            .platforms {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .platform-btn {
+                width: 100%;
+                max-width: 260px;
+                text-align: center;
+            }
+
+            footer .socials {
+                gap: 1rem;
+            }
+
+            .theme-toggle {
+                width: 38px;
+                height: 38px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <img src="billeder/logo-stories-kvadrat.jpg" alt="Stories" class="logo-img">
+        </a>
+        
+        <div class="nav-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="Skift tema" title="Skift mellem mørk og lys tilstand">
+                <span id="themeIcon">☀️</span>
+            </button>
+
+            <div class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#om">Om</a></li>
+                <li><a href="#medlemmer">Medlemmer</a></li>
+                <li><a href="#musik">Musik</a></li>
+                <li><a href="#kunst">Kunst</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <h1>STORIES</h1>
+        <p class="tagline">
+            Musik der emmer af nærvær, legende musikalitet og poesi.<br>
+            Vi tager dig gennem landskaber af leg, digtning og livets store spørgsmål.
+        </p>
+    <div class="about-content">
+        <div class="about-visual">
+            <img src="billeder/band-logo-stor.jpg" alt="Stories" style="width:100%; height:100%; object-fit:cover; border-radius:18px;">
+        </div>
+        <div class="hero-buttons">
+            <a href="https://open.spotify.com/artist/6fTk9h4udHcu48Z5JxByUo" target="_blank" class="btn btn-primary">Lyt på Spotify</a>
+            <a href="#kontakt" class="btn btn-outline">Book os</a>
+        </div>
+    </header>
+
+<!-- Om -->
+<section id="om">
+    <h2 class="section-title">Om Stories</h2>
+    <p class="section-subtitle">
+        Et band der skaber musikalske fortællinger med opmærksomhed, glæde ved at spille og en tæt forbindelse til teksten.
+    </p>
+    <div class="about-content">
+        <div class="about-visual">
+            <img src="billeder/himmel-og-hav.jpg" alt="Stories" style="width:100%; height:100%; object-fit:cover; border-radius:18px;">
+        </div>
+        <div class="about-text">
+            <p>
+                Stories er et dansk band, hvor guitar, klaver, bas og vokal mødes i et intimt og poetisk univers. 
+                Med en sikker hånd fører vi publikum gennem musikalske landskaber fyldt med leg, poesi og livets store spørgsmål.
+            </p>
+            <p>
+                I 2024 udgav vi vores første single <em>Til Karen B</em> – en hyldest til Karen Blixens litterære univers. 
+                Her smelter magisk musik sammen med inspiration fra fortællingernes verden. Den magiske stemme fra fortiden møder og inspirerer nutidige fortolkninger.
+            </p>
+            <p>
+                Find os på alle store musiktjenester og følg med på Facebook.
+            </p>
+        </div>
+    </div>
+</section>
+    <!-- Medlemmer -->
+    <section id="medlemmer">
+        <h2 class="section-title">Bandet</h2>
+        <p class="section-subtitle">Fire musikere – én fælles fortælling</p>
+                <div class="about-visual">
+            <img src="billeder/kim-anne-henrik.jpg" alt="Stories" style="width:100%; height:100%; object-fit:cover; border-radius:18px;">
+        </div>
+        <div class="members-grid">
+            <div class="member-card">
+                <div class="member-avatar">AB</div>
+                <h3>Anne Bock</h3>
+                <div class="member-role">Vokal & tekster</div>
+                <p class="member-desc">Stemmen og de digtede ord, der bærer historierne frem.</p>
+            </div>
+            
+            <div class="member-card">
+                <div class="member-avatar">KJ</div>
+                <h3>Kim Johannesen</h3>
+                <div class="member-role">Guitar, komposition, kor, lyd & produktion</div>
+                <p class="member-desc">Guitarens klang, arrangementer og den samlede produktion.</p>
+            </div>
+            
+            <div class="member-card">
+                <div class="member-avatar">HH</div>
+                <h3>Henrik Hytteballe</h3>
+                <div class="member-role">Keyboard & komposition</div>
+                <p class="member-desc">Klaverets farver og de musikalske landskaber. Også billedkunstner.</p>
+<div class="member-avatar" style="background: none; padding: 0; overflow: hidden;">
+    <img src="billeder/henrik.jpg" alt="Henrik Hytteballe" style="width:100%; height:100%; object-fit:cover;">
+</div>
+        
+     </div>
+            
+            <div class="member-card">
+                <div class="member-avatar">RH</div>
+                <h3>Rolf Højmark</h3>
+                <div class="member-role">Bas, kor & booking</div>
+                <p class="member-desc">Basens fundament, harmonier og kontakt ved booking.</p>
+<div class="member-avatar" style="background: none; padding: 0; overflow: hidden;">
+    <img src="billeder/rolf.jpg" alt="Rolf Højmark" style="width:100%; height:100%; object-fit:cover;">
+</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Musik -->
+    <section id="musik">
+        <h2 class="section-title">Musik</h2>
+        <p class="section-subtitle">Vores singles – tilgængelige overalt</p>
+
+    <div class="about-content">
+        <div class="about-visual">
+            <img src="billeder/sommer-med-dig.jpg" alt="Stories" style="width:100%; height:100%; object-fit:cover; border-radius:18px;">
+        </div>
+        
+
+        <div class="music-grid">
+            <div class="track-card">
+                <div class="track-icon">♪</div>
+                <div>
+                    <strong><a href="https://youtu.be/y9enQeIVVys?si=ylrN4bUuYciBP494">Sommer med dig</a></strong><br>
+                    <span style="color:var(--text-muted); font-size:0.9rem;">Seneste single</span>
+                </div>
+            </div>
+            <div class="track-card">
+                <div class="track-icon">♪</div>
+                <div>
+                    <strong><a href="https://youtu.be/KTaHqSBjY28?si=pcVca8fx5xWb_omf">Tid & Rum</a></strong><br>
+                    <span style="color:var(--text-muted); font-size:0.9rem;">2026</span>
+                </div>
+            </div>
+            <div class="track-card">
+                <div class="track-icon">♪</div>
+                <div>
+                    <strong><a href="https://youtu.be/HVyDVvE3u_Y?si=ipJV3m4ZkWuHK6JV">Stjernetegn og gamle bøger</a></strong><br>
+                    <span style="color:var(--text-muted); font-size:0.9rem;">2025</span>
+                </div>
+            </div>
+            <div class="track-card">
+                <div class="track-icon">♪</div>
+                <div>
+                    <strong><a href="https://youtu.be/GLyEcsygVKw?si=SZofqVAD1SViBqJ7">På Vej</a></strong><br>
+                    <span style="color:var(--text-muted); font-size:0.9rem;">2024</span>
+                </div>
+            </div>
+            <div class="track-card">
+                <div class="track-icon">♪</div>
+                <div>
+                    <strong><a href="https://youtu.be/BLNQgitwQNA?si=riLOfStZfDiEbTId">Til Karen B</a></strong><br>
+                    <span style="color:var(--text-muted); font-size:0.9rem;">2024 – Hyldest til Karen Blixen</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="platforms">
+            <a href="https://open.spotify.com/artist/6fTk9h4udHcu48Z5JxByUo" target="_blank" class="platform-btn">Spotify</a>
+            <a href="https://www.facebook.com/share/1DhAZ5UfEu/" target="_blank" class="platform-btn">Facebook</a>
+            <a href="https://music.apple.com/search?term=Stories%20Til%20Karen%20B" target="_blank" class="platform-btn">Apple Music</a>
+            <a href="https://www.youtube.com/results?search_query=Stories+band+Til+Karen+B" target="_blank" class="platform-btn">YouTube</a>
+        </div>
+    </section>
+
+    <!-- Kunst -->
+    <section id="kunst">
+        <div class="art-section">
+<div class="member-avatar" style="background: none; padding: 0; overflow: hidden;">
+    <img src="billeder/kaas.jpg" alt="Henrik Hytteballe malerier" style="width:100%; height:100%; object-fit:cover;">
+</div>
+            <h2 class="section-title">Stories on Canvas</h2>
+            <p class="section-subtitle" style="margin-bottom:1.8rem;">
+                Henrik Hytteballe skaber også malerier – abstrakte fortællinger på lærred, inspireret af natur, musik og mennesker.
+            </p>
+            <a href="https://henrikhytteballe.com/" target="_blank" class="btn btn-primary">Besøg Henrik Hytteballes galleri</a>
+        </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt">
+        <h2 class="section-title">Booking & Kontakt</h2>
+        <div class="contact-box">
+            <h3>Rolf Højmark</h3>
+            <a href="mailto:Rolf_Hojmark@pm.me" class="contact-email">Rolf_Hojmark@pm.me</a>
+            <p style="color:var(--text-muted); margin-top:1.3rem;">
+                Skriv til Rolf, hvis I gerne vil booke Stories til koncert, arrangement eller privat fest.
+            </p>
+<div class="member-avatar" style="background: none; padding: 0; overflow: hidden;">
+    <img src="billeder/rolf2.jpg" alt="Rolf Højmark" style="width:100%; height:100%; object-fit:cover;">
+</div>
+            <h3>Anne Bock</h3>
+            <a href="mailto:annebock1@gmail.com" class="contact-email">annebock1@gmail.com</a>
+            <p style="color:var(--text-muted); margin-top:1.3rem;">
+                Eller skriv til Anne, hvis I gerne vil booke Stories.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="socials">
+            <a href="https://www.facebook.com/share/1DhAZ5UfEu/" target="_blank">Facebook</a>
+            <a href="https://open.spotify.com/artist/6fTk9h4udHcu48Z5JxByUo" target="_blank">Spotify</a>
+            <a href="https://henrikhytteballe.com/" target="_blank">Henrik Hytteballe</a>
+        </div>
+        <p>© 2024–2026 Stories. Alle rettigheder forbeholdes.</p>
+    </footer>
+
+    <script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('stories-theme');
+            if (savedTheme) {
+                html.setAttribute('data-theme', savedTheme);
+            } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+                html.setAttribute('data-theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+            }
+            updateIcon();
+        }
+
+        function updateIcon() {
+            const current = html.getAttribute('data-theme');
+            themeIcon.textContent = current === 'dark' ? '☀️' : '🌙';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const current = html.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('stories-theme', next);
+            updateIcon();
+        });
+
+        initTheme();
+
+        // ========== MOBILMENU ==========
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
