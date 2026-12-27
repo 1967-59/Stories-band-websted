@@ -138,7 +138,8 @@
 
         .nav-links {
             display: flex;
-            gap: 2.2rem;
+            align-items: center;
+            gap: clamp(0.75rem, 10vw - 4rem, 2.2rem);
             list-style: none;
         }
 
@@ -152,6 +153,25 @@
         }
         .nav-links a:hover {
             color: var(--accent-gold);
+        }
+
+        .nav-links a.nav-booking {
+            display: inline-block;
+            padding: 0.55rem 1.1rem;
+            border-radius: 50px;
+            background-color: #f0b35a;
+            color: #1a1520;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links a.nav-booking:hover {
+            background-color: #ffd18b;
+        }
+
+        .nav-links a.nav-booking:focus-visible {
+            outline: 2px solid var(--text-primary);
+            outline-offset: 3px;
         }
 
         /* Theme toggle */
@@ -546,6 +566,8 @@
                 height: 100vh;
                 background: var(--bg-menu);
                 flex-direction: column;
+                align-items: flex-start;
+                overflow-y: auto;
                 padding: 6rem 2rem 2rem;
                 gap: 1.8rem;
                 transition: right 0.35s ease, background 0.4s ease;
@@ -713,6 +735,7 @@
                 <li><a href="#musik">Musik</a></li>
                 <li><a href="#kunst">Kunst</a></li>
                 <li><a href="#kontakt">Kontakt</a></li>
+                <li><a class="nav-booking" href="#kontakt">Booking</a></li>
             </ul>
         </div>
     </nav>
