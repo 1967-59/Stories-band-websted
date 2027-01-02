@@ -464,22 +464,40 @@ section {
     padding: 3rem 2rem;
     text-align: center;
     border: 1px solid var(--border-subtle);
-    max-width: 680px;
+    max-width: 800px;
     margin: 0 auto;
     transition: background 0.4s ease, border-color 0.4s ease;
 }
 
-.contact-box h3 {
-    font-size: 1.7rem;
+.contact-box > p {
+    max-width: 36rem;
+    margin: 0 auto 2rem;
+    color: var(--text-muted);
+}
+.booking-contacts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.booking-contacts > div + div {
+    border-left: 1px solid var(--border-subtle);
+}
+.booking-contacts img {
+    object-fit: cover;
     margin-bottom: 0.8rem;
 }
-
+.contact-box h3 {
+    font-size: clamp(1rem, 4vw, 1.7rem);
+    line-height: 1.35;
+}
 .contact-email {
-    font-size: 1.3rem;
-    color: var(--accent-gold);
-    margin: 1.3rem 0;
-    display: block;
-    word-break: break-all;
+    display: inline-block;
+    font-size: clamp(0.875rem, 2.8vw, 1.15rem);
+    padding: 0.65rem 0;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-gold);
+    text-underline-offset: 0.22em;
+    overflow-wrap: anywhere;
 }
 
 /* Footer */
@@ -613,12 +631,9 @@ footer .socials {
     }
 
     .contact-box {
-        padding: 2.3rem 1.5rem;
+        padding: 2.3rem 0.5rem;
     }
-
-    .contact-email {
-        font-size: 1.15rem;
-    }
+    .contact-box > p { padding-inline: 0.75rem; }
 }
 
 @media (max-width: 480px) {
@@ -730,4 +745,8 @@ footer .socials {
         grid-template-columns: 1fr;
         max-width: 720px;
     }
+}
+
+@media (max-width: 560px) {
+    .contact-email span { display: block; }
 }
