@@ -345,6 +345,10 @@ section {
 }
 
 /* Members */
+#medlemmer > .about-visual {
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
 .members-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -583,7 +587,13 @@ footer .socials {
         margin: 1.1rem auto 2rem;
     }
 
+    .hero .about-content {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .hero-buttons {
+        justify-self: center;
         flex-direction: column;
         width: 100%;
         max-width: 280px;
